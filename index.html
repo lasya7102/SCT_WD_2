@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ChronoX – A modern stopwatch and lap timer built with HTML, CSS & JavaScript" />
+    <title>ChronoX – Modern Stopwatch &amp; Lap Timer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- Floating background particles -->
+    <div class="particles" aria-hidden="true">
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+    </div>
+
+    <div class="app-wrapper">
+
+      <!-- ======= HEADER ======= -->
+      <header class="app-header" role="banner">
+        <div class="header-inner">
+
+          <div class="brand">
+            <div class="logo" aria-label="ChronoX logo">
+              <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="24" cy="27" r="17" stroke="currentColor" stroke-width="2.5" />
+                <path d="M24 27 L24 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M24 27 L33 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M20 5 L28 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M24 5 L24 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="24" cy="27" r="2.5" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="header-text">
+              <h1 class="app-title">ChronoX</h1>
+              <p class="app-subtitle">Stopwatch &amp; Lap Timer</p>
+            </div>
+          </div>
+
+          <div class="live-datetime" aria-live="polite" aria-atomic="true">
+            <div class="live-time" id="liveTime">--:--:--</div>
+            <div class="live-date" id="liveDate">--- --, ----</div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- ======= MAIN CARD ======= -->
+      <main class="main-card" role="main">
+
+        <!-- Stopwatch Display -->
+        <section class="display-section" aria-label="Stopwatch display">
+          <div class="stopwatch-ring" id="stopwatchRing" aria-hidden="true">
+            <div class="ring-inner"></div>
+          </div>
+          <div class="time-display" role="timer" aria-label="Elapsed time">
+            <span class="time-segment" id="hours">00</span>
+            <span class="time-sep">:</span>
+            <span class="time-segment" id="minutes">00</span>
+            <span class="time-sep">:</span>
+            <span class="time-segment" id="seconds">00</span>
+            <span class="time-sep time-sep--small">:</span>
+            <span class="time-segment time-segment--ms" id="milliseconds">00</span>
+          </div>
+          <div class="status-badge" id="statusBadge" aria-live="polite">Ready</div>
+        </section>
+
+        <!-- Control Buttons -->
+        <section class="controls-section" aria-label="Stopwatch controls">
+          <button class="btn btn--start" id="startBtn" aria-label="Start stopwatch" title="Start (Space)">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span>Start</span>
+          </button>
+
+          <button class="btn btn--pause" id="pauseBtn" aria-label="Pause stopwatch" title="Pause (Space)" disabled>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            <span>Pause</span>
+          </button>
+
+          <button class="btn btn--reset" id="resetBtn" aria-label="Reset stopwatch" title="Reset (R)">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+            <span>Reset</span>
+          </button>
+
+          <button class="btn btn--lap" id="lapBtn" aria-label="Record lap time" title="Add Lap (L)" disabled>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+            <span>Lap</span>
+          </button>
+        </section>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="shortcuts-hint" aria-label="Keyboard shortcuts">
+          <span class="shortcut"><kbd>Space</kbd> Start / Pause</span>
+          <span class="shortcut"><kbd>L</kbd> Lap</span>
+          <span class="shortcut"><kbd>R</kbd> Reset</span>
+        </div>
+
+        <!-- Statistics -->
+        <section class="stats-section" aria-label="Lap statistics">
+          <div class="stat-card">
+            <div class="stat-value" id="totalLaps">0</div>
+            <div class="stat-label">Total Laps</div>
+          </div>
+          <div class="stat-card stat-card--fastest">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+            </div>
+            <div class="stat-value" id="fastestLap">--:--:--</div>
+            <div class="stat-label">Fastest Lap</div>
+          </div>
+          <div class="stat-card stat-card--slowest">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2v6l2 2-2 2v6l6-4 6 4v-6l-2-2 2-2V2l-6 4-6-4z"/></svg>
+            </div>
+            <div class="stat-value" id="slowestLap">--:--:--</div>
+            <div class="stat-label">Slowest Lap</div>
+          </div>
+        </section>
+
+        <!-- Lap History -->
+        <section class="laps-section" aria-label="Lap history">
+          <div class="laps-header">
+            <h2 class="laps-title">Lap History</h2>
+            <span class="laps-count-badge" id="lapsCountBadge" aria-live="polite">0 laps</span>
+          </div>
+
+          <div class="laps-table-wrapper">
+            <div class="laps-empty" id="lapsEmpty">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+              <p>No laps recorded yet</p>
+              <span>Start the stopwatch and press <strong>Lap</strong></span>
+            </div>
+
+            <table class="laps-table" id="lapsTable" aria-label="Lap times" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Lap Time</th>
+                  <th scope="col">Split</th>
+                  <th scope="col">Mark</th>
+                </tr>
+              </thead>
+              <tbody id="lapsList" role="log" aria-live="polite" aria-relevant="additions">
+                <!-- rows injected by script.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ======= FOOTER ======= -->
+      <footer class="app-footer" role="contentinfo">
+        <p>Built with <span class="footer-heart" aria-label="love">♥</span> using HTML, CSS &amp; JavaScript</p>
+      </footer>
+
+    </div><!-- /.app-wrapper -->
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
